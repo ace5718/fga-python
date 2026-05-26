@@ -2,8 +2,8 @@
 
 > 隨開發更新。完整說明見 [step-01-parity-matrix.md](step-01-parity-matrix.md)。
 
-**Upstream FGA commit**: _（尚未填寫）_  
-**Python 版本**: _（尚未填寫）_
+**Upstream FGA**: [v3030](https://github.com/Fate-Grand-Automata/FGA/releases/tag/v3030) (`a8d1dbb`)  
+**Python 版本**: _（尚未發布）_
 
 狀態圖例：⬜ 未開始 · 🟨 進行中 · ✅ 完成 · ➖ 不適用 / P2 豁免
 
