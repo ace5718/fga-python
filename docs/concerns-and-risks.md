@@ -1,14 +1,14 @@
 # 此做法的問題與注意事項
 
-在 FGA 倉庫旁建立 **獨立子資料夾 + 獨立 Git**，並用多份 docs 拆分「核心撰寫 / 功能同步」，整體方向合理，但需事先接受以下風險與成本。
+**fga-python 為父專案**；上游 FGA 以 git submodule（`upstream/FGA/`）鎖定 release tag。並用多份 docs 拆分「核心撰寫 / 功能同步」，整體方向合理，但需事先接受以下風險與成本。
 
-## 1. 雙倉庫與父專案的關係
+## 1. 父專案與 upstream submodule
 
 | 問題 | 說明 | 建議 |
 |------|------|------|
-| **巢狀 Git** | `fga-python/` 若放在 FGA 根目錄內，父 repo 的 `git status` 可能顯示未追蹤目錄，或誤將子 repo 當一般檔案加入 | 在**父專案** `.gitignore` 加入 `fga-python/`（若不想把子專案當 submodule）；或改用 **git submodule** 明確連結 |
-| **Submodule 複雜度** | Submodule 需額外 `submodule update`、CI 要遞迴 clone | 若團隊只有你在維護 Python 版，獨立 repo + 忽略目錄較簡單 |
-| **路徑相依** | 文件寫 `../` 指向上游 FGA，搬移目錄會斷鏈 | README 註明「預期與 FGA 同層或固定相對路徑」 |
+| **Submodule 操作** | 克隆需 `--recurse-submodules`；升級 FGA 要在子目錄 checkout tag 再於父 repo commit 指標 | `UPSTREAM.md` 與 README 寫清流程；CI 使用 recursive submodule |
+| **Detached HEAD** | submodule 通常停在 release tag，非 branch 尖端 | 預期行為；升級時明確切換 tag |
+| **路徑固定** | 程式與文件引用 `upstream/FGA/...` | 勿移動 submodule 路徑而不更新引用 |
 
 ## 2. 「功能完全對等」的定義漂移
 
@@ -53,9 +53,9 @@
 
 **可以**，且適合長期與 FGA 並行維護。主要前提是：
 
-1. 接受 **雙 repo（或 submodule）** 的治理方式。  
+1. 接受 **父 repo + FGA submodule** 的治理方式（見 `UPSTREAM.md`）。  
 2. 用 **Parity 矩陣 + 測試** 定義「對等」，而非僅靠文件勾選。  
 3. 核心與同步 **交錯交付**，並從早期就綁定 FGA 資產/座標。  
-4. 在父專案明確 **ignore 或 submodule**，避免 Git 狀態混亂。
+4. 升級 FGA 時只更新 **submodule 指標 + UPSTREAM.md**，勿在 `upstream/FGA` 內混入 Python 程式碼。
 
 若以上可接受，按 `docs/core/` 與 `docs/sync/` 的 step 順序執行即可。

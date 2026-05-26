@@ -1,8 +1,12 @@
 # FGA Python (ADB)
 
-以 **Python + ADB** 控制 Android 模擬器，目標與 [Fate/Grand Automata (FGA)](../README.md) **功能完全對等**。
+以 **Python + ADB** 控制 Android 模擬器，目標與 [Fate/Grand Automata (FGA)](upstream/FGA/README.md) **功能完全對等**。
 
-本目錄為**獨立 Git 儲存庫**，與上游 FGA Android 專案分開版本管理。
+本 repo 為**父專案**：上游 Android 原始碼以 submodule 放在 [`upstream/FGA/`](upstream/FGA/)（目前 **v3030** / commit `a8d1dbb`）。版本鎖定見 [`UPSTREAM.md`](UPSTREAM.md)。
+
+```bash
+git clone --recurse-submodules <本-repo-url>
+```
 
 ## 文件
 

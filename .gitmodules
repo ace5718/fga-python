@@ -1,0 +1,4 @@
+[submodule "upstream/FGA"]
+	path = upstream/FGA
+	url = https://github.com/Fate-Grand-Automata/FGA.git
+	branch = master

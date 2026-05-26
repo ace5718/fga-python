@@ -9,8 +9,9 @@ FGA 更新時，Python 版可**系統化**判斷要同步什麼，避免無聲�
 在 repo 根目錄維護 `UPSTREAM.md`：
 
 ```markdown
-## FGA upstream
+## FGA upstream（見 repo 根目錄 UPSTREAM.md）
 - Repository: https://github.com/Fate-Grand-Automata/FGA
+- Submodule: upstream/FGA @ tag vXXXX
 - Tracked tag/commit: <hash>
 - Assets extracted from: FGA vX.Y (versionCode N)
 - Last sync date: YYYY-MM-DD
@@ -30,7 +31,7 @@ FGA 更新時，Python 版可**系統化**判斷要同步什麼，避免無聲�
 
 ## 建議工作流（每 2–4 週或 FGA release）
 
-1. `git fetch` 上游 FGA（父目錄或 submodule）
+1. `git submodule update --remote upstream/FGA` 或於 `upstream/FGA` 內 `git fetch && git checkout <新 tag>`
 2. `git diff <old>..<new> -- scripts/ app/src/main/assets`
 3. 更新 `UPSTREAM.md` commit
 4. 執行 `tools/extract_assets.py`

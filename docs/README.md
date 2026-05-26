@@ -56,5 +56,6 @@
 
 ## 參考
 
-- 上游 FGA：`../`（Android / Kotlin）
-- 上游貢獻說明：`../CONTRIBUTING.md`（影像搜尋、座標系）
+- 上游 FGA（submodule）：[`upstream/FGA/`](../upstream/FGA/)（Android / Kotlin）
+- 版本鎖定：[`UPSTREAM.md`](../UPSTREAM.md)
+- 上游貢獻說明：[`upstream/FGA/CONTRIBUTING.md`](../upstream/FGA/CONTRIBUTING.md)（影像搜尋、座標系）
